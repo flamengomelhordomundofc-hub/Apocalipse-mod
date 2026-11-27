@@ -1461,4 +1461,38 @@ public class ApocalypseEventHandler {
                         case "arauto" -> ApocalypseBossEntity.Kind.APOCALYPSE_HERALD;
                         default -> ApocalypseBossEntity.Kind.WAR;
                     };
-                    Ap
+                    ApocalypseBossEntity.spawnBossWithRitual(sp.serverLevel(), sp.blockPosition().offset(6, 1, 6), k);
+                    return 1;
+                })))
+        );
+    }
+
+    public static String translateEvent(String ev) {
+        return switch (ev) {
+            case "BLOOD_MOON" -> "Lua de Sangue";
+            case "SOLAR_ECLIPSE" -> "Eclipse Solar";
+            case "LUNAR_ECLIPSE" -> "Eclipse Lunar";
+            case "FIRE_RAIN" -> "Chuva de Fogo";
+            case "METEOR_SHOWER" -> "Chuva de Meteoros";
+            case "EARTHQUAKE" -> "Terremoto Apocaliptico";
+            case "DEMON_INVASION" -> "Invasao Demoniaca";
+            case "CELESTIAL_INVASION" -> "Invasao Celestial";
+            case "ANGEL_VS_DEMON_WAR" -> "Guerra: Anjos vs Demonios";
+            case "HORSEMAN_ARRIVAL" -> "Chegada de um Cavaleiro";
+            default -> "Nenhum";
+        };
+    }
+
+    private static void broadcast(MinecraftServer srv, String msg, ChatFormatting color) {
+        srv.getPlayerList().broadcastSystemMessage(Component.literal(msg).withStyle(color, ChatFormatting.BOLD), false);
+    }
+
+    private static void playGlobal(MinecraftServer srv, SoundEvent sound) {
+        for (ServerPlayer sp : srv.getPlayerList().getPlayers()) {
+            sp.serverLevel().playSound(null, sp.blockPosition(), sound, SoundSource.MASTER, 1.3F, 1.0F);
+        }
+    }
+}
+""")
+
+print("mod_3_poderes_itens.py concluido com sucesso!")
